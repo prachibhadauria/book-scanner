@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+# BookScanner
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BookScanner is a tiny web app that lets you paste an ISBN and instantly see key info about the book – title, authors, cover, description, and rating (when available) – plus quick links to buy or explore reviews.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🔍 Look up books by ISBN using the Google Books API
+- 📚 Shows title, authors, publication date, categories, and cover
+- ⭐ Displays average rating & rating count when available
+- 📝 Description with “Show more / Show less” toggle
+- 🔗 One-click links to:
 
-## React Compiler
+  - Google Books
+  - Amazon
+  - Goodreads
+  - Bookshop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React + TypeScript
+- Vite (or CRA, depending on setup)
+- Tailwind CSS
+- Google Books API
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Clone the repo**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+   `git clone https://github.com/prachibhadauria/book-scanner.git`
+   `cd book-scanner`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+2. **Install dependencies**
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+   `npm install`
+   or
+   `yarn`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **Run the dev server**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+   `npm run dev`
+   or
+   `yarn dev`
+
+4. Open your browser at the URL printed in the terminal (e.g. `http://localhost:5173`).
+
+## Usage
+
+1. Grab the ISBN from the back cover of a book (or from an online listing).
+2. Paste the ISBN into the input field.
+3. Click **Lookup** to fetch details and rating (if available).
+4. Use the quick links to visit Google Books, Amazon, Goodreads, or Bookshop.
+
+## Notes
+
+- Ratings depend on data provided by the APIs and may not exist for every ISBN.
+- This project is intended for learning and experimentation; respect API usage limits and terms.
+
+## License
+
+MIT – feel free to fork, modify, and experiment.
